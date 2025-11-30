@@ -1,25 +1,22 @@
 from flask import Flask
 from flask_restful import Api
-from endpoints.products import ProductsResource
-from endpoints.auth import AuthenticationResource
-from endpoints.categories import CategoriesResource
-from endpoints.favorites import FavoritesResource
+from controllers.auth_controller import AuthController
+from controllers.product_controller import ProductController
+from controllers.category_controller import CategoryController
+from controllers.favorite_controller import FavoriteController
 
-app = Flask(__name__)
-api = Api(app)
-
-import json
-with open('db.json', 'r') as file:
-    products = json.load(file)
-
-api.add_resource( AuthenticationResource,'/auth')
-
-api.add_resource(ProductsResource, '/products', '/products/<int:product_id>') 
-
-api.add_resource(CategoriesResource, '/categories', '/categories/<int:category_id>')
-
-api.add_resource(FavoritesResource, '/favorites')
+def create_app():
+    app = Flask(__name__)
+    api = Api(app)
+    
+    # Registrar recursos (Patrón Registry)
+    api.add_resource(AuthController, '/auth')
+    api.add_resource(ProductController, '/products', '/products/<int:product_id>')
+    api.add_resource(CategoryController, '/categories', '/categories/<int:category_id>')
+    api.add_resource(FavoriteController, '/favorites')
+    
+    return app
 
 if __name__ == '__main__':
+    app = create_app()
     app.run(debug=True)
-
